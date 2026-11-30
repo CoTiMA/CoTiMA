@@ -24,7 +24,7 @@
 .ctmaStanCall <- function(fit, args) {
   args <- .ctmaSanitizeCtFitArgs(args)
   if ("backend" %in% names(formals(fit))) args$backend <- "stan"
-  do.call(fit, .ctmaRetiredOptimControls(args))
+  do.call(fit, .ctmaRetiredOptimControls(.ctmaStanSamplingArgs(args)))
 }
 
 .ctmaCtFitCompat <- function(...) {

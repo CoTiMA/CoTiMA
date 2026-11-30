@@ -99,7 +99,9 @@ test_that("power-only plots select all stored times inside the requested window"
     expect_equal(r$local$usedTimeRange,expected)
     expect_equal(as.numeric(rownames(r$local$currentRequiredSamleSizes)),expected)
     expect_equal(unname(r$plots[[1]]$x[,1]),expected)
-    expect_true(all(dirname(r$files)==tempdir()))
+    output_dirs <- normalizePath(dirname(r$files), winslash = "/", mustWork = TRUE)
+    expect_identical(unique(output_dirs),
+                     normalizePath(tempdir(), winslash = "/", mustWork = TRUE))
   }
   expect_error(.plot_run(x,plotAutoEffects=FALSE,plotCrossEffects=FALSE,timeRange=c(30,40,1)),"No stored power")
 })

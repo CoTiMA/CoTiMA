@@ -185,7 +185,6 @@ ctmaPlot <- function(
     if (!is.character(activeDirectory) || length(activeDirectory) != 1L ||
         is.na(activeDirectory) || !dir.exists(activeDirectory)) stop(
       "activeDirectory must name an existing directory for saved plots.", call. = FALSE)
-    activeDirectory <- file.path(activeDirectory, "")
 
     # detect study no > 4 nchar
     tmp1 <- c()
@@ -1004,7 +1003,7 @@ ctmaPlot <- function(
           }
 
           graphics::par(new=F)
-          tmp <- paste0(activeDirectory, saveFilePrefix," ", driftNamesTmp[j], ".png"); tmp
+          tmp <- file.path(activeDirectory, paste0(saveFilePrefix, " ", driftNamesTmp[j], ".png"))
           .ctmaPlotSave(tmp)
         } # END for (j in coeffSeq)
 
@@ -1075,7 +1074,8 @@ ctmaPlot <- function(
       # legend
       graphics::legend('bottomright', legend=statisticalPower, lty=1, col=pow.plot.col, lwd=currentLWD, bty='n', cex=.75)
 
-      tmp <- paste0(activeDirectory, saveFilePrefix," RequiredSampleSizesFor ", currentDriftNames[j], ".png"); tmp
+      tmp <- file.path(activeDirectory, paste0(saveFilePrefix, " RequiredSampleSizesFor ",
+                                                currentDriftNames[j], ".png"))
       .ctmaPlotSave(tmp)
     }
 

@@ -1,3 +1,19 @@
+# CoTiMA 1.0.8
+
+- Adapt legacy Stan calls to ctsem 4 sampling arguments: omit unused sampler
+  controls during optimization; forward sampling settings through sampleControl
+  while retaining Stan warmup semantics and explicit-setting precedence.
+- Rename the deprecated ctstanmodel argument to model for ctsem 4.
+- Retain ctsem 3 argument forwarding unchanged.
+
+# CoTiMA 1.0.7
+
+* Join plot output filenames to their directory without relying on a trailing separator.
+
+# CoTiMA 1.0.6
+
+* Normalize temporary directory paths in the plotting test for Windows.
+
 # CoTiMA 1.0.5
 
 * Remove the obsolete variational Bayes setting from Stan defaults and fit calls.
